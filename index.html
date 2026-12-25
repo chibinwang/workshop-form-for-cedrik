@@ -162,11 +162,11 @@ nav button{font-size:13px;line-height:1.2}
 /* ---------- DATA ----------
    To add another event, add a second entry to EVENTS (e.g. meetup:{label:"Meetup",people:[...]}).
    A switcher appears at the top automatically once there are two. */
-const STAGES={look:"Looking for a direction",idea:"Has an idea, not started",test:"Testing the market",run:"Running, with customers"};
+const STAGES={look:"Looking for a direction",idea:"Has an idea, not started",test:"Testing the market",run:"Running, with customers",other:"Other stage"};
 const HOPES={dir:"Find the right startup direction",str:"Understand their own strengths as a founder",opp:"Learn to spot valuable opportunities",feas:"Check whether their idea is feasible",val:"Learn to validate demand quickly",first:"Find first customers and a way into the market",fund:"Learn company set-up, fundraising and resources",feed:"Get feedback on a current project",net:"Meet founders and potential partners"};
 const MEET={peer:"Others still exploring a direction",founder:"Experienced founders",cof:"Potential co-founders",tech:"People who can build tech or products",mkt:"Brand, marketing or sales people",ecom:"E-commerce and consumer brand owners",ind:"People with industry experience or resources",fin:"People who know investment, fundraising or finance",div:"Interesting people from different fields"};
-const ASKS={zero:"Starting from zero and winning first customers",money:"Raising money, and when to do it",demand:"Testing whether demand is real",dir:"Choosing a direction or position",ready:"Acting before you feel ready",people:"Finding the right people, handling hard clients",persist:"Your founder journey, and keeping going through setbacks"};
-const HARD={dir:"Finding a direction or position",cust:"Winning customers and getting known",val:"Validating the product or market",money:"Funding and cash flow",model:"Turning an idea or skill into a business",src:"Finding the right suppliers"};
+const ASKS={zero:"Starting from zero and winning first customers",money:"Raising money, and when to do it",demand:"Testing whether demand is real",dir:"Choosing a direction or position",ready:"Acting before you feel ready",people:"Finding the right people, handling hard clients",persist:"Your founder journey, and keeping going through setbacks",bet:"When to quit, double down or go all in"};
+const HARD={dir:"Finding a direction or position",cust:"Winning customers and getting known",val:"Validating the product or market",money:"Funding and cash flow",model:"Turning an idea or skill into a business",src:"Finding the right suppliers",focus:"Managing time and focus, and knowing when to quit"};
 
 const EVENTS={workshop:{label:"Workshop",people:[
 {id:"danny",name:"Danny",bg:"Content creator",groups:["Content and media"],stage:"look",
@@ -266,11 +266,27 @@ const EVENTS={workshop:{label:"Workshop",people:[
  hard:"Not knowing whether the direction is right.",
  offer:"I interned at a startup, so I have some understanding of how early-stage companies handle daily operations and teamwork when resources are limited and systems aren't fully in place yet.\n\nI've also had the chance to visit Silicon Valley to experience its startup and tech environment, and attended international tech shows such as CES and Computex Taipei, which gave me a view of technology trends and the wider industry.\n\nI later joined a Big Four accounting firm, which helped me understand how companies operate and build formal management systems from a finance, accounting and business management perspective.",
  seek:"I'm looking for an energetic and challenging environment where I can surround myself with ambitious, like-minded individuals who are willing to take risks and embrace challenges.",
- hopes:["dir","str","opp","feas","val","first","net"],meet:["peer","founder","cof","tech","ind","div"],asks:[],hards:["dir"]}
+ hopes:["dir","str","opp","feas","val","first","net"],meet:["peer","founder","cof","tech","ind","div"],asks:[],hards:["dir"]},
+{id:"benson",name:"Benson",bg:"Business development",groups:["Sales and marketing"],stage:"test",
+ sum:"Game exhibitions, an art outsourcing studio and BD consulting",
+ build:"Game exhibitions, an art outsourcing studio and BD consulting.",
+ hard:"Managing my own time and focus, and knowing when to give up and when to double down, because I often wear myself out.",
+ ask:"How do you know when to give up, when to double down and when to go all in?",
+ offer:"BD x coding. Anything where the two overlap is fine.",
+ seek:"I'm currently looking for BD people to help validate my business model, and for partners to work with.",
+ hopes:["str","val"],meet:["founder","cof","mkt"],asks:["bet"],hards:["focus"]},
+{id:"bogi",name:"Bogi",bg:"Founder",groups:["Founder, field not given"],stage:"other",
+ sum:"Using the latest AI to reinvent how work gets done",
+ build:"Using the latest AI technology to overturn every standard workflow and offer the newest, best solution.",
+ hard:"I want to know whether I'm just not suited to B2B. I feel like I can never quite get the hang of it!",
+ ask:"If a client knows too little to understand what I want to do, what should I do? Should I just find a different client? I can't realistically spend the time to actually build it first just to show the boss.",
+ offer:"Good at running AI events, with a wide network of AI instructors and consultants.",
+ seek:"Companies that need in-house AI training for non-engineers.",
+ hopes:["dir","str","opp","feas","val","first","fund","net"],meet:["peer","founder","tech","mkt","ind","div"],asks:["people"],hards:["dir"]}
 ]}};
 
 /* Short headlines shown above long answers */
-const HEADS={"danny": {"hardT": "Finding the right factory and resources"}, "laurie": {"askT": "Acting before you feel ready", "buildT": "Affordable, customisable açaí bowls for Taiwan"}, "ezra": {"hardT": "Better clients and a clearer offer", "askT": "Finding the right people and handling hard clients"}, "prudence": {"askT": "Fundraising to fix a cash shortage", "buildT": "A US e-commerce brand"}, "kenneth": {"buildT": "Growing a brand internationally", "askT": "Finding inspiration and a direction"}, "monica": {"buildT": "Digital tools for construction projects", "hardT": "First customers, and proving the idea", "askT": "First six months: raise money or bootstrap?"}, "tim": {"hardT": "Scaling technical services with few resources", "askT": "First customers, and when to raise money"}, "chrissy": {"buildT": "A business knowledge community", "hardT": "Choosing a direction, and raising money early", "askT": "Starting before everything is ready"}, "yupin": {"hardT": "Turning an early idea into a real business", "askT": "Finding a market and first customers from zero"}};
+const HEADS={"danny": {"hardT": "Finding the right factory and resources"}, "laurie": {"askT": "Acting before you feel ready", "buildT": "Affordable, customisable açaí bowls for Taiwan"}, "ezra": {"hardT": "Better clients and a clearer offer", "askT": "Finding the right people and handling hard clients"}, "prudence": {"askT": "Fundraising to fix a cash shortage", "buildT": "A US e-commerce brand"}, "kenneth": {"buildT": "Growing a brand internationally", "askT": "Finding inspiration and a direction"}, "monica": {"buildT": "Digital tools for construction projects", "hardT": "First customers, and proving the idea", "askT": "First six months: raise money or bootstrap?"}, "tim": {"hardT": "Scaling technical services with few resources", "askT": "First customers, and when to raise money"}, "chrissy": {"buildT": "A business knowledge community", "hardT": "Choosing a direction, and raising money early", "askT": "Starting before everything is ready"}, "benson": {"hardT": "Protecting time and focus"}, "bogi": {"askT": "When clients don't understand what you offer"}, "yupin": {"hardT": "Turning an early idea into a real business", "askT": "Finding a market and first customers from zero"}};
 const HOPE_TAG={dir:"A startup direction",str:"Knowing their strengths",opp:"Spotting opportunities",feas:"Is my idea feasible?",val:"Validating demand fast",first:"First customers",fund:"Company set-up and fundraising",feed:"Feedback on a project",net:"Founders and partners"};
 const MEET_TAG={peer:"Others still exploring",founder:"Experienced founders",cof:"Potential co-founders",tech:"Tech and product builders",mkt:"Brand, marketing and sales",ecom:"E-commerce brand owners",ind:"Industry experience",fin:"Investment and finance",div:"People from other fields"};
 const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -374,9 +390,9 @@ function item(p,k,l,tags){
   return `<div class="item"><span class="ico ${k==="hard"?"hot":""}">${ICON[k]}</span><div><h4>${l}</h4>${tags?`<div class="tags">${p[k].map(x=>`<span>${tags[x]}</span>`).join("")}</div>`:p[k]?body(p,k):'<p class="na">Not answered</p>'}</div></div>`;
 }
 function slide(p){
-  const st=Object.keys(STAGES).indexOf(p.stage);
+  const st=p.stage==="other"?-1:Object.keys(STAGES).indexOf(p.stage);
   return `<article class="slide" data-id="${p.id}" aria-label="${esc(p.name)}">
-  <header class="id"><span class="ava" aria-hidden="true">${esc(p.name[0].toUpperCase())}</span><div><h1>${esc(p.name)}</h1><p class="lead">${esc(p.bg)}</p></div><div class="stage"><div class="segs" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<=st?"on":""}"></i>`).join("")}</div><p><b>${STAGES[p.stage]}</b><span>Stage ${st+1} of 4</span></p></div></header>
+  <header class="id"><span class="ava" aria-hidden="true">${esc(p.name[0].toUpperCase())}</span><div><h1>${esc(p.name)}</h1><p class="lead">${esc(p.bg)}</p></div><div class="stage"><div class="segs" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<=st?"on":""}"></i>`).join("")}</div><p><b>${STAGES[p.stage]}</b>${st<0?"":`<span>Stage ${st+1} of 4</span>`}</p></div></header>
   ${p.ask?`<div class="ask"><h2>${ICON.ask}Question for you</h2>${body(p,"ask")}</div>`:`<div class="ask none"><h2>${ICON.ask}No question for you yet</h2></div>`}
   <h3>Their business</h3><div class="card">${item(p,"build","Building or exploring")}${item(p,"hard","Hardest part so far")}</div>
   <h3>How to connect</h3><div class="card">${item(p,"offer","Can help others with")}${item(p,"seek","Looking for")}${item(p,"meet","Wants to meet",MEET_TAG)}</div>
